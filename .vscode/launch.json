@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Protein Search: PDB ID (1crn)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/protein_structure_screen.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--query-pdb-id",
+        "1crn",
+        "--databases",
+        "pdb100",
+        "afdb50",
+        "--top-k",
+        "10",
+        "--output-csv",
+        "results/remote_similar_hits_1crn.csv"
+      ]
+    },
+    {
+      "name": "Protein Search: Local File",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/protein_structure_screen.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--query",
+        "data/query.pdb",
+        "--databases",
+        "pdb100",
+        "afdb50",
+        "--top-k",
+        "10",
+        "--output-csv",
+        "results/remote_similar_hits_local.csv"
+      ]
+    }
+  ]
+}
